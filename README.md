@@ -6,7 +6,7 @@ Nix setup for server
 
 ```bash
 # First time install
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install --determinate
+curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 
 # Install / Update
 nix run home-manager -- switch --flake github:cupcakearmy/nix-cli#root -b bkp

@@ -1,76 +1,78 @@
 { config, pkgs, ... }:
 
 {
-  home.username = "root";
-  home.homeDirectory = "/root";
 
-  #
-  # You should not change this value, even if you update Home Manager. If you do
-  # want to update the value, then make sure to first check the Home Manager
-  # release notes.
-  home.stateVersion = "24.05"; # Please read the comment before changing.
+  home = {
+    username = "root";
+    homeDirectory = "/root";
+    stateVersion = "25.05"; # Please read the comment before changing.
 
-  home.packages = [
-    pkgs.neovim
-    pkgs.tmux
-    pkgs.oh-my-posh
+    packages = with pkgs; [
+      neovim
+      tmux
 
-    pkgs.git
-    pkgs.gnutar
-    pkgs.btop
+      git
+      gnutar
+      btop
 
-    pkgs.rclone
+      # Rust utils
+      bat
+      eza
+      fd
+      ripgrep
+      ripgrep-all
+      zoxide
+      uutils-coreutils-noprefix
+      dust
+      yazi
+      starship
+      rclone
 
-    pkgs.nerd-fonts.jetbrains-mono
+      nerd-fonts.jetbrains-mono
 
-  ];
+    ];
 
-  home.file = {
-    ".config/omp/config.yaml".source = ./files/omp/config.yaml;
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
+
+    shellAliases = {
+      l = "eza -a1lh";
+      ls = "eza";
+      dc = "docker compose";
+      rsync = "rsync -az --info=progress2";
+      t = "tmux new-session -A -s main";
+      e = "nvim";
+      g = "lazygit";
+      d = "lazydocker";
+      vai = "home-manager switch --flake ~/nix#root -b backup";
+    };
   };
 
-  home.sessionVariables = {
-    EDITOR = "nvim";
-  };
+  programs = {
+    home-manager.enable = true;
+    starship.enable = true;
+    bash.enable = true;
+    fish.enable = true;
+    tmux = {
+      enable = true;
+      clock24 = true;
+      mouse = true;
+      extraConfig = ''
+        			# switch panes using Alt-arrow without prefix
+        			bind -n M-Left select-pane -L
+        			bind -n M-Right select-pane -R
+        			bind -n M-Up select-pane -U
+        			bind -n M-Down select-pane -D
 
-  programs.home-manager.enable = true;
-
-  home.shellAliases = {
-    l = "ls -hal";
-    dc = "docker compose";
-    rsync = "rsync -az --info=progress2";
-    t = "tmux new-session -A -s main";
-    e = "nvim";
-    hms = "home-manager switch --flake ~/nix#root -b backup";
-  };
-
-  programs.fish = {
-    enable = true;
-    shellInit = ''
-      			oh-my-posh init fish --config ~/.config/omp/config.yaml | source
-      			'';
-  };
-  programs.bash = {
-    enable = true;
-  };
-  programs.tmux = {
-    enable = true;
-    clock24 = true;
-    mouse = true;
-    extraConfig = ''
-      			# switch panes using Alt-arrow without prefix
-      			bind -n M-Left select-pane -L
-      			bind -n M-Right select-pane -R
-      			bind -n M-Up select-pane -U
-      			bind -n M-Down select-pane -D
-
-      			# switch panes using jkhl
-      			bind h select-pane -L
-      			bind l select-pane -R
-      			bind j select-pane -U
-      			bind k select-pane -D
-      			'';
-    shell = "${pkgs.fish}/bin/fish";
-    terminal = "tmux-256color";
+        			# switch panes using jkhl
+        			bind h select-pane -L
+        			bind l select-pane -R
+        			bind j select-pane -U
+        			bind k select-pane -D
+        			'';
+      shell = "${pkgs.fish}/bin/fish";
+      terminal = "tmux-256color";
+    };
   };
 }
