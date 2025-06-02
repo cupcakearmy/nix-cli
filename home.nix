@@ -45,7 +45,7 @@
       e = "nvim";
       g = "lazygit";
       d = "lazydocker";
-      vai = "home-manager switch --flake ~/nix#root -b backup";
+      vai = "home-manager switch --flake github:cupcakearmy/nix-cli#root -b backup";
     };
   };
 

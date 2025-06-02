@@ -22,7 +22,3 @@ nix flake update
 # To test
 nix run home-manager -- build --flake .#root
 ```
-
-```
-
-```
