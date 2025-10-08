@@ -1,3 +1,5 @@
+> Moved to https://github.com/cupcakearmy/nix/tree/main/cli
+
 # Nix
 
 Nix setup for server
