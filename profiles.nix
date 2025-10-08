@@ -1,21 +1,25 @@
 [
   {
-    username = "root_x86_linux";
+    name = "root_x86_linux";
+    username = "root";
     architecture = "x86_64-linux";
     homeDirectory = "/root";
   }
   {
-    username = "root_x86_macos";
+    name = "root_x86_macos";
+    username = "root";
     architecture = "x86_64-darwin";
     homeDirectory = "/root";
   }
   {
-    username = "root_arm_linux";
+    name = "root_arm_linux";
+    username = "root";
     architecture = "aarch64-linux";
     homeDirectory = "/root";
   }
   {
-    username = "root_arm_macos";
+    name = "root_arm_macos";
+    username = "root";
     architecture = "aarch64-darwin";
     homeDirectory = "/root";
   }
