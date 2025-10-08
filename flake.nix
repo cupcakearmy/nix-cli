@@ -34,6 +34,7 @@
           extraSpecialArgs = {
             username = p.username;
             homeDirectory = p.homeDirectory;
+            name = p.name;
           };
         }
       );

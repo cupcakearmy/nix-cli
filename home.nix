@@ -2,6 +2,7 @@
   config,
   pkgs,
   username,
+  name,
   homeDirectory,
   ...
 }:
@@ -41,7 +42,7 @@
       c = "pwd | pbcopy";
       k = "kubectl";
 
-      vai = "sudo darwin-rebuild switch --flake ~/.config/nix-macos#${username}";
+      hm = "nix run home-manager/master -- switch --flake github:cupcakearmy/nix-cli/v3#${name} -b backup";
     };
   };
 
